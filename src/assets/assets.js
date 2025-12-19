@@ -236,125 +236,174 @@
 //     }
 // ]
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// export const dummyNotesData = [
+//   {
+//     _id: "note_01",
+//     title: "Data Structures & Algorithms - Complete Notes",
+//     subject: "Computer Science",
+//     semester: "3rd Semester",
+
+//     original_file: "dsa_syllabus.pdf",
+//     download_url: "/downloads/dsa-notes.pdf",
+
+//     generated_topics: [
+//       "Introduction to Data Structures",
+//       "Arrays",
+//       "Linked Lists",
+//       "Stacks and Queues",
+//       "Trees",
+//       "Graphs",
+//       "Sorting & Searching",
+//       "Algorithm Analysis"
+//     ],
+
+//     summary:
+//       "Complete notes based on DSA syllabus including arrays, trees, graphs, recursion and algorithm complexity.",
+
+//     word_count: 12450,
+//     reading_time: "~45 mins",
+//     status: "completed",
+
+//     createdAt: "2025-01-12T10:25:00.000Z",
+//     updatedAt: "2025-01-12T10:25:00.000Z",
+//   },
+
+//   {
+//     _id: "note_02",
+//     title: "Operating Systems - Important Unit Notes",
+//     subject: "Computer Science",
+//     semester: "4th Semester",
+
+//     original_file: "operating_system_syllabus.pdf",
+//     download_url: "/downloads/os-notes.pdf",
+
+//     generated_topics: [
+//       "OS Introduction",
+//       "Processes & Threads",
+//       "CPU Scheduling",
+//       "Synchronization",
+//       "Deadlocks",
+//       "Memory Management",
+//       "File Systems"
+//     ],
+
+//     summary:
+//       "Covers key OS concepts including process scheduling, deadlocks, memory management techniques and file systems.",
+
+//     word_count: 9700,
+//     reading_time: "~36 mins",
+//     status: "completed",
+
+//     createdAt: "2025-01-15T12:42:00.000Z",
+//     updatedAt: "2025-01-15T12:42:00.000Z",
+//   },
+
+//   {
+//     _id: "note_03",
+//     title: "Computer Networks - Full Lecture Notes",
+//     subject: "Computer Science",
+//     semester: "4th Semester",
+
+//     original_file: "cn_syllabus.pdf",
+//     download_url: "/downloads/cn-notes.pdf",
+
+//     generated_topics: [
+//       "Introduction to Networks",
+//       "OSI Model",
+//       "TCP/IP Architecture",
+//       "Routing Algorithms",
+//       "DNS and DHCP",
+//       "Network Security",
+//       "Wireless Networks"
+//     ],
+
+//     summary:
+//       "Complete notes focusing on OSI layers, internet protocols, routing and modern network security fundamentals.",
+
+//     word_count: 14200,
+//     reading_time: "~50 mins",
+//     status: "completed",
+
+//     createdAt: "2025-02-02T09:18:00.000Z",
+//     updatedAt: "2025-02-02T09:18:00.000Z",
+//   },
+//   {
+//     _id: "note_04",
+//     title: "Computer Networks - Full Lecture Notes",
+//     subject: "Computer Science",
+//     semester: "4th Semester",
+
+//     original_file: "cn_syllabus.pdf",
+//     download_url: "/downloads/cn-notes.pdf",
+
+//     generated_topics: [
+//       "Introduction to Networks",
+//       "OSI Model",
+//       "TCP/IP Architecture",
+//       "Routing Algorithms",
+//       "DNS and DHCP",
+//       "Network Security",
+//       "Wireless Networks"
+//     ],
+
+//     summary:
+//       "Complete notes focusing on OSI layers, internet protocols, routing and modern network security fundamentals.",
+
+//     word_count: 14200,
+//     reading_time: "~50 mins",
+//     status: "completed",
+
+//     createdAt: "2025-02-02T09:18:00.000Z",
+//     updatedAt: "2025-02-02T09:18:00.000Z",
+//   },
+// ]
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const dummyNotesData = [
   {
     _id: "note_01",
-    title: "Data Structures & Algorithms - Complete Notes",
-    subject: "Computer Science",
-    semester: "3rd Semester",
-
-    original_file: "dsa_syllabus.pdf",
-    download_url: "/downloads/dsa-notes.pdf",
-
-    generated_topics: [
-      "Introduction to Data Structures",
-      "Arrays",
-      "Linked Lists",
-      "Stacks and Queues",
-      "Trees",
-      "Graphs",
-      "Sorting & Searching",
-      "Algorithm Analysis"
+    sections: [
+      { topic: "What is JavaScript?", answer: "JavaScript is a scripting language used for web development." },
+      { topic: "Data Types", answer: "Primitive, Non-primitive, Number, String, Boolean and others." },
+      { topic: "Why use JS?", answer: "It helps create interactive and dynamic web applications." }
     ],
-
-    summary:
-      "Complete notes based on DSA syllabus including arrays, trees, graphs, recursion and algorithm complexity.",
-
-    word_count: 12450,
-    reading_time: "~45 mins",
-    status: "completed",
-
-    createdAt: "2025-01-12T10:25:00.000Z",
-    updatedAt: "2025-01-12T10:25:00.000Z",
+    createdAt: "2025-01-08T10:00:00.000Z",
+    updatedAt: "2025-01-08T10:00:00.000Z",
   },
 
   {
     _id: "note_02",
-    title: "Operating Systems - Important Unit Notes",
-    subject: "Computer Science",
-    semester: "4th Semester",
-
-    original_file: "operating_system_syllabus.pdf",
-    download_url: "/downloads/os-notes.pdf",
-
-    generated_topics: [
-      "OS Introduction",
-      "Processes & Threads",
-      "CPU Scheduling",
-      "Synchronization",
-      "Deadlocks",
-      "Memory Management",
-      "File Systems"
+    sections: [
+      { topic: "What is React?", answer: "React is a JavaScript library for building UI components." },
+      { topic: "Components", answer: "React UI is split into reusable components." },
+      { topic: "Hooks", answer: "Hooks allow using state and lifecycle inside functional components." }
     ],
-
-    summary:
-      "Covers key OS concepts including process scheduling, deadlocks, memory management techniques and file systems.",
-
-    word_count: 9700,
-    reading_time: "~36 mins",
-    status: "completed",
-
-    createdAt: "2025-01-15T12:42:00.000Z",
-    updatedAt: "2025-01-15T12:42:00.000Z",
+    createdAt: "2025-01-10T14:15:00.000Z",
+    updatedAt: "2025-01-10T14:15:00.000Z",
   },
 
   {
     _id: "note_03",
-    title: "Computer Networks - Full Lecture Notes",
-    subject: "Computer Science",
-    semester: "4th Semester",
-
-    original_file: "cn_syllabus.pdf",
-    download_url: "/downloads/cn-notes.pdf",
-
-    generated_topics: [
-      "Introduction to Networks",
-      "OSI Model",
-      "TCP/IP Architecture",
-      "Routing Algorithms",
-      "DNS and DHCP",
-      "Network Security",
-      "Wireless Networks"
+    sections: [
+      { topic: "What is NodeJS?", answer: "NodeJS allows JS to run outside browser on server." },
+      { topic: "npm", answer: "npm manages libraries and dependencies." },
+      { topic: "Why NodeJS", answer: "Fast, scalable and uses JavaScript everywhere." }
     ],
-
-    summary:
-      "Complete notes focusing on OSI layers, internet protocols, routing and modern network security fundamentals.",
-
-    word_count: 14200,
-    reading_time: "~50 mins",
-    status: "completed",
-
-    createdAt: "2025-02-02T09:18:00.000Z",
-    updatedAt: "2025-02-02T09:18:00.000Z",
+    createdAt: "2025-02-01T09:30:00.000Z",
+    updatedAt: "2025-02-01T09:30:00.000Z",
   },
+
   {
     _id: "note_04",
-    title: "Computer Networks - Full Lecture Notes",
-    subject: "Computer Science",
-    semester: "4th Semester",
-
-    original_file: "cn_syllabus.pdf",
-    download_url: "/downloads/cn-notes.pdf",
-
-    generated_topics: [
-      "Introduction to Networks",
-      "OSI Model",
-      "TCP/IP Architecture",
-      "Routing Algorithms",
-      "DNS and DHCP",
-      "Network Security",
-      "Wireless Networks"
+    sections: [
+      { topic: "What is MongoDB?", answer: "MongoDB is a NoSQL document based database." },
+      { topic: "Collections", answer: "Collections store multiple documents in MongoDB." },
+      { topic: "Why MongoDB", answer: "Flexible schema and easy to scale." }
     ],
-
-    summary:
-      "Complete notes focusing on OSI layers, internet protocols, routing and modern network security fundamentals.",
-
-    word_count: 14200,
-    reading_time: "~50 mins",
-    status: "completed",
-
-    createdAt: "2025-02-02T09:18:00.000Z",
-    updatedAt: "2025-02-02T09:18:00.000Z",
-  },
-]
+    createdAt: "2025-02-12T11:00:00.000Z",
+    updatedAt: "2025-02-12T11:00:00.000Z",
+  }
+];
