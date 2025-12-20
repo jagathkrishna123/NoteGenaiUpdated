@@ -18,19 +18,28 @@ const Dashboard = () => {
 
       {/* ACTION BUTTON */}
       <div className="flex gap-4">
-        <button
-          onClick={() => navigate("/app/notegen/new")}
-          className="
-            w-full sm:max-w-36 h-48
-            flex flex-col items-center justify-center gap-2
-            bg-white border border-dashed border-slate-300
-            rounded-lg text-slate-600
-            hover:border-purple-500 hover:shadow-lg transition-all
-          "
-        >
-          <PlusIcon className="size-11 p-2.5 bg-gradient-to-br from-purple-300 to-purple-500 text-white rounded-full" />
-          <p className="text-sm">Create Note</p>
-        </button>
+      <button
+  onClick={() => navigate("/app/notegen/new")}
+  className="
+    w-full sm:max-w-36 h-48
+    flex flex-col items-center justify-center gap-3
+    bg-slate-200
+    border border-slate-400
+    rounded-xl
+    text-slate-700
+    hover:border-slate-300
+    hover:shadow-md
+    transition-all
+  "
+>
+  <div className="flex items-center justify-center size-10 rounded-full bg-slate-500 text-slate-100">
+    <PlusIcon className="size-5" />
+  </div>
+  <p className="text-sm font-medium">Create Note</p>
+</button>
+
+
+
       </div>
 
       <hr className="border-slate-300 my-6 sm:w-[305px]" />
