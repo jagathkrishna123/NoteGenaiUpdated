@@ -407,3 +407,91 @@ export const dummyNotesData = [
     updatedAt: "2025-02-12T11:00:00.000Z",
   }
 ];
+/////////////////////////////////////////
+
+// export const GENERATEDNOTES = [
+//   {
+//     id: "note-1",
+//     topic: "What is React?",
+//     answer:
+//       "React is a JavaScript library used for building user interfaces, especially single-page applications. It focuses on component-based architecture and efficient rendering using a virtual DOM.",
+//     createdAt: "2025-01-10T10:15:00Z",
+//     updatedAt: "2025-01-10T10:15:00Z"
+//   },
+//   {
+//     id: "note-2",
+//     topic: "Explain Virtual DOM",
+//     answer:
+//       "The Virtual DOM is a lightweight copy of the real DOM that React uses to track UI changes. It compares previous and current states to update only the necessary elements efficiently.",
+//     createdAt: "2025-01-11T09:30:00Z",
+//     updatedAt: "2025-01-11T09:30:00Z"
+//   },
+//   {
+//     id: "note-3",
+//     topic: "What are React Components?",
+//     answer:
+//       "Components are reusable building blocks of a React application. They encapsulate logic and UI, making applications modular, maintainable, and scalable.",
+//     createdAt: "2025-01-12T14:00:00Z",
+//     updatedAt: "2025-01-12T14:00:00Z"
+//   },
+//   {
+//     id: "note-4",
+//     topic: "What is useState?",
+//     answer:
+//       "useState is a React Hook that allows functional components to manage local state. It returns the current state value and a function to update it.",
+//     createdAt: "2025-01-13T11:45:00Z",
+//     updatedAt: "2025-01-13T11:45:00Z"
+//   },
+//   {
+//     id: "note-5",
+//     topic: "Props vs State",
+//     answer:
+//       "Props are immutable data passed from parent to child components, while state represents mutable data managed within a component that can change over time.",
+//     createdAt: "2025-01-14T16:20:00Z",
+//     updatedAt: "2025-01-14T16:20:00Z"
+//   }
+// ];
+///////////////////////////////////////////////////////////////////
+
+export const GENERATEDNOTES = [
+  {
+    id: "note-1",
+    title: "React Fundamentals",
+    sections: [
+      {
+        id: "q1",
+        topic: "What is React?",
+        answer:
+          "React is a JavaScript library used for building user interfaces. It allows developers to build reusable UI components and efficiently update the UI using a virtual DOM."
+      },
+      {
+        id: "q2",
+        topic: "Explain Virtual DOM",
+        answer:
+          "The Virtual DOM is a lightweight copy of the real DOM. React uses it to detect changes and update only the necessary parts of the UI, improving performance."
+      }
+    ],
+    createdAt: "2025-01-10T10:15:00Z",
+    updatedAt: "2025-01-10T10:15:00Z"
+  },
+  {
+    id: "note-2",
+    title: "React Hooks",
+    sections: [
+      {
+        id: "q1",
+        topic: "What is useState?",
+        answer:
+          "useState is a React Hook that allows functional components to manage state. It returns a state value and a function to update it."
+      },
+      {
+        id: "q2",
+        topic: "What is useEffect?",
+        answer:
+          "useEffect is a React Hook used to perform side effects such as data fetching, subscriptions, or manually changing the DOM."
+      }
+    ],
+    createdAt: "2025-01-11T09:30:00Z",
+    updatedAt: "2025-01-11T09:30:00Z"
+  }
+];

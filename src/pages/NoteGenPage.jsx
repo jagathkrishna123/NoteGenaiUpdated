@@ -1,160 +1,226 @@
-// import React, { useEffect, useState } from 'react'
-// import { Link, useParams } from 'react-router-dom'
-// import { dummyNotesData } from '../assets/assets'
-// import { ArrowLeftIcon } from 'lucide-react'
-
-// const NoteGenPage = () => {
-
-//     const [noteData, setNoteData] = useState({
-//         _id:"",
-//         title:"",
-//         answer:"",
-//     })
-//     const {noteId} = useParams()
-
-//   const loadExistingNote = async () => {
-//     const note = dummyNotesData.find(note => note._id === noteId)
-//     if(note){
-//         setNoteData(note)
-//         document.title = note.title
-//     }
-// }
-
-// useEffect(()=>{
-//   loadExistingNote()
-// },[])
-
-//   return (
-//     <div>
-
-//   <div className='max-w-7xl mx-auto px-4 py-6'>
-//     <Link to='/app' className='inline-flex gap-2 items-center text-slate-500 hover:text-slate-700 transition-all'>
-//       <ArrowLeftIcon className='size-4' /> Back to Dashboard
-//     </Link>
-//   </div>
-
-//   <div className='max-w-7xl mx-auto px-4 pb-8'>
-//     <div className='grid lg:grid-cols-12 gap-8'>
-
-//       {/* Left Panel - Note Editor */}
-//       <div></div>
-
-//       {/* Right Panel - Note Preview */}
-//       <div></div>
-
-//     </div>
-//   </div>
-
-// </div>
-
-//   )
-// }
-
-// export default NoteGenPage
-
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import jsPDF from "jspdf";
+import { OutfitRegular } from "../fonts/outfitFonts";
+import { useNotes } from "../context/NotesContext";
 
 const NoteGenPage = () => {
-  const [step, setStep] = useState(1);
+  const { id } = useParams();          // note id or "new"
+  const navigate = useNavigate();
+  const { notes, addNote, updateNote } = useNotes();
 
+  const [noteTitle, setNoteTitle] = useState("");
   const [sections, setSections] = useState([
-    { topic: "", answer: "" },
-    { topic: "", answer: "" },
-    { topic: "", answer: "" },
+    { id: crypto.randomUUID(), topic: "", answer: "" },
   ]);
 
+  // 🔹 Load existing note for edit
+  useEffect(() => {
+    if (!id || id === "new") return;
+
+    const existingNote = notes.find((n) => n.id === id);
+    if (existingNote) {
+      setNoteTitle(existingNote.title);
+      setSections(existingNote.sections);
+    }
+  }, [id, notes]);
+
+  // handle input change
   const handleChange = (index, key, value) => {
     const updated = [...sections];
-    updated[index][key] = value;
+    updated[index] = { ...updated[index], [key]: value };
     setSections(updated);
   };
 
-  const generatePDF = () => {
-    const pdf = new jsPDF();
-    
-    let y = 10;
+  // add new question
+  const addSection = () => {
+    setSections([
+      ...sections,
+      { id: crypto.randomUUID(), topic: "", answer: "" },
+    ]);
+  };
 
-    sections.forEach((section, index) => {
-      pdf.text(`Topic ${index + 1}: ${section.topic}`, 10, y);
-      y += 10;
-      pdf.text(section.answer, 10, y);
-      y += 25;
+  // remove question
+  const removeSection = (index) => {
+    setSections(sections.filter((_, i) => i !== index));
+  };
+
+  // 🔹 Save note to global state
+  const saveNote = () => {
+    const noteData = {
+      id: id === "new" ? crypto.randomUUID() : id,
+      title: noteTitle || "Untitled Note",
+      sections,
+      createdAt:
+        id === "new" ? new Date().toISOString() : undefined,
+      updatedAt: new Date().toISOString(),
+    };
+
+    if (id === "new") {
+      addNote(noteData);
+    } else {
+      updateNote(noteData);
+    }
+
+    return noteData.id;
+  };
+
+  // 🔹 Generate PDF + Save note
+  const generatePDF = () => {
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
     });
 
+    // Register Outfit font
+    pdf.addFileToVFS("Outfit-Regular.ttf", OutfitRegular);
+    pdf.addFont("Outfit-Regular.ttf", "Outfit", "normal");
+
+    const marginX = 15;
+    const pageHeight = 297;
+    const maxY = pageHeight - 20;
+    let y = 25;
+
+    // Title
+    pdf.setFont("Outfit", "normal");
+    pdf.setFontSize(20);
+    pdf.setTextColor(40, 90, 255);
+    pdf.text(noteTitle || "Study Notes", 105, y, { align: "center" });
+
+    y += 15;
+
+    sections.forEach((section, index) => {
+      if (y > maxY) {
+        pdf.addPage();
+        y = 25;
+      }
+
+      // Question
+      pdf.setFontSize(14);
+      pdf.setTextColor(0);
+      pdf.text(`Q${index + 1}. ${section.topic}`, marginX, y);
+
+      y += 3;
+
+      // Answer
+      pdf.setFontSize(11);
+      pdf.setTextColor(60);
+      const wrappedAnswer = pdf.splitTextToSize(
+        section.answer || "—",
+        180
+      );
+      pdf.text(wrappedAnswer, marginX, y);
+
+      y += wrappedAnswer.length * 5 + 2;
+    });
+
+    // Footer
+    const pageCount = pdf.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      pdf.setPage(i);
+      pdf.setFontSize(9);
+      pdf.setTextColor(150);
+      pdf.text(`Page ${i} of ${pageCount}`, 105, 290, {
+        align: "center",
+      });
+    }
+
     pdf.save("notes.pdf");
+
+    // ✅ SAVE + REDIRECT
+    const savedId = saveNote();
+    navigate(`/app/preview/${savedId}`);
   };
 
   return (
-    <div className="grid grid-cols-2 gap-6 p-6">
+    <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-      {/* left form area */}
-      <div className="p-4 border rounded-lg">
+        {/* LEFT FORM */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 space-y-6">
+          <input
+            className="w-full text-xl font-semibold border-b pb-2 focus:outline-none"
+            placeholder="Note title"
+            value={noteTitle}
+            onChange={(e) => setNoteTitle(e.target.value)}
+          />
 
-        <h2 className="text-xl font-semibold mb-4">
-          Section {step}
-        </h2>
+          {sections.map((section, index) => (
+            <div
+              key={section.id}
+              className="bg-gray-50 border border-gray-400 rounded-lg p-4 space-y-3"
+            >
+              <div className="flex justify-between">
+                <h3 className="font-medium">
+                  Question {index + 1}
+                </h3>
+                {sections.length > 1 && (
+                  <button
+                    onClick={() => removeSection(index)}
+                    className="text-xs text-red-500 hover:underline"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
 
-        <input
-          className="w-full border p-2 mb-4"
-          placeholder="Topic"
-          value={sections[step - 1].topic}
-          onChange={(e) => handleChange(step - 1, "topic", e.target.value)}
-        />
+              <input
+                className="w-full border rounded-md px-3 py-2 text-sm"
+                placeholder="Question / Topic"
+                value={section.topic}
+                onChange={(e) =>
+                  handleChange(index, "topic", e.target.value)
+                }
+              />
 
-        <textarea
-          className="w-full border p-2 h-32"
-          placeholder="Answer"
-          value={sections[step - 1].answer}
-          onChange={(e) => handleChange(step - 1, "answer", e.target.value)}
-        />
+              <textarea
+                className="w-full border rounded-md px-3 py-2 text-sm h-28 resize-none"
+                placeholder="Answer"
+                value={section.answer}
+                onChange={(e) =>
+                  handleChange(index, "answer", e.target.value)
+                }
+              />
+            </div>
+          ))}
 
-        <div className="flex justify-between mt-6">
-          {step > 1 && (
-            <button
-              className="px-4 py-2 bg-gray-300 rounded"
-              onClick={() => setStep(step - 1)}
-            >Previous</button>
-          )}
+          <button
+            onClick={addSection}
+            className="w-full py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+          >
+            + Add Another Question
+          </button>
+        </div>
 
-          {step < 3 && (
-            <button
-              className="px-4 py-2 bg-blue-600 text-white rounded"
-              onClick={() => setStep(step + 1)}
-            >Next</button>
-          )}
+        {/* RIGHT PREVIEW */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-300 p-6 lg:sticky lg:top-24 h-fit">
+          <h2 className="text-xl font-semibold mb-4">
+            {noteTitle || "Preview"}
+          </h2>
 
-          {step === 3 && (
-            <button
-              className="px-4 py-2 bg-green-600 text-white rounded"
-              onClick={generatePDF}
-            >Submit</button>
-          )}
+          <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+            {sections.map((section, index) => (
+              <div key={section.id}>
+                <h3 className="font-semibold">
+                  Q{index + 1}. {section.topic || "Untitled"}
+                </h3>
+                <p className="text-sm text-gray-600 whitespace-pre-line">
+                  {section.answer || "No answer yet..."}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <button
+            onClick={generatePDF}
+            className="mt-6 w-full py-3 rounded-lg bg-gray-700 text-white hover:bg-gray-900"
+          >
+            Download PDF
+          </button>
         </div>
 
       </div>
-
-      {/* right preview */}
-      <div className="p-4 border rounded-lg">
-
-        <h2 className="text-xl font-semibold mb-4">Preview</h2>
-
-        {sections.map((section, i) => (
-          <div key={i} className="mb-6">
-            <h3 className="font-semibold text-lg">Topic: {section.topic}</h3>
-            <p className="text-slate-600">{section.answer}</p>
-          </div>
-        ))}
-
-        <button
-          onClick={generatePDF}
-          className="px-4 py-2 bg-black text-white rounded"
-        >
-          Download PDF
-        </button>
-      </div>
-
     </div>
   );
 };
